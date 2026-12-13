@@ -25,7 +25,7 @@ export interface MatchResult {
   reasons: string[];
 }
 
-const API_BASE = "/api";
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? "https://trialbridge.onrender.com/api" : "/api")).replace(/\/+$/, "");
 
 export async function ingestTrial(payload: TrialIngestRequest) {
   const res = await fetch(`${API_BASE}/trials/ingest`, {
